@@ -123,7 +123,7 @@ const filterRelationValueByPermissionFields = (
 };
 
 export const filterInstitutionInputByPermissionFields = <
-	T extends InstitutionForm | InstitutionUpdateForm,
+	T extends Partial<InstitutionForm | InstitutionUpdateForm>,
 >(
 	input: T,
 	allowedFields: Set<string>,
