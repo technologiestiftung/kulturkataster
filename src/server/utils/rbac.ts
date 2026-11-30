@@ -276,11 +276,13 @@ export const authorizeFields = (
 ): void => {
 	if (fields.length === 0) return;
 	if (!canFields(context, table, fields, action)) {
+		const tableFields = context.field[table] ?? {};
 		logger.warn("rbac.fields.denied", {
 			subsystem: "rbac",
 			role: context.role ?? "guest",
 			table,
 			action,
+			denied_fields: fields.filter((field) => !tableFields[field]?.has(action)),
 			fields,
 		});
 		const error = new Error(
