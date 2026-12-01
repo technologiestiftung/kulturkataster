@@ -30,7 +30,14 @@ import {
 	updateInstitution,
 } from "@/server/actions/institutions";
 import { geocodeAddress, reverseGeocode } from "@/server/actions/maptiler";
-import type { Category, Group, Profile, User } from "@/types";
+import type {
+	Category,
+	Group,
+	InstitutionUpdateForm,
+	Profile,
+	User,
+} from "@/types";
+import { filterInstitutionInputByPermissionFields } from "@/lib/utils/institutionPermissionUtils";
 import type { Institution } from "@/types/institution";
 import { useRouter } from "next/navigation";
 import { resolveCategoryIdsFromDraft } from "@/lib/utils/institutionCategoryUtils";
@@ -189,6 +196,7 @@ const useInstitutionSubmit = (
 	onError: (message: string) => void,
 	permissionContext: InstitutionFormModalProps["permissionContext"],
 	assignmentSubmitAccess: AssignmentSubmitAccess,
+	writableFields: Set<string> | null,
 ) => {
 	const [submitting, setSubmitting] = useState(false);
 	const addInstitution = useAccountStore((state) => state.addInstitution);
@@ -214,15 +222,25 @@ const useInstitutionSubmit = (
 				: {}),
 			...(assignmentSubmitAccess.tags ? splitTagSelection(data.tagIds) : {}),
 		};
+		// Read-only fields would still be sent (empty text as null), and the server rejects the whole save.
+		const keepWritable = <T extends Partial<InstitutionUpdateForm>>(
+			input: T,
+		): Partial<T> =>
+			writableFields
+				? filterInstitutionInputByPermissionFields(input, writableFields)
+				: input;
+		const permittedPayload = keepWritable({
+			categoryIds,
+			...sharedPayload,
+			...assignmentPayload,
+		});
 
 		try {
 			if (mode === "create") {
 				const result = await createInstitution({
 					name: String(data.name ?? ""),
 					address,
-					categoryIds: categoryIds.length > 0 ? categoryIds : [],
-					...sharedPayload,
-					...assignmentPayload,
+					...permittedPayload,
 				});
 				if (!result.ok) {
 					onError(result.error);
@@ -231,12 +249,10 @@ const useInstitutionSubmit = (
 				addInstitution(result.data);
 			} else if (institutionId) {
 				const result = await updateInstitution({
+					...permittedPayload,
 					id: institutionId,
 					name: String(data.name ?? ""),
 					address,
-					categoryIds,
-					...sharedPayload,
-					...assignmentPayload,
 				});
 				if (!result.ok) {
 					onError(result.error);
@@ -1556,6 +1572,18 @@ export function InstitutionFormModal({
 		};
 	}, [assignmentReadAccess, institutionFieldPermissions, mode]);
 
+	const submitWritableFields = useMemo(
+		() =>
+			permissionContext === "submission"
+				? null
+				: new Set(
+						(mode === "create"
+							? institutionFieldPermissions.create
+							: institutionFieldPermissions.update) ?? [],
+					),
+		[institutionFieldPermissions, mode, permissionContext],
+	);
+
 	const handleSuccess = (nextMode: InstitutionFormModalProps["mode"]) => {
 		const keyPrefix =
 			nextMode === "create"
@@ -1581,6 +1609,7 @@ export function InstitutionFormModal({
 		(errorCode) => setSubmitError(translateInstitutionFormError(t, errorCode)),
 		permissionContext,
 		assignmentSubmitAccess,
+		submitWritableFields,
 	);
 
 	const handleCustomSubmit = useCallback(

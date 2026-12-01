@@ -6,6 +6,7 @@ import {
 	updateInstitution,
 } from "@/server/actions/institutions";
 import { showSuccessToast } from "@/lib/utils/feedbackToast";
+import { INSTITUTION_PERMISSION_FIELDS } from "@/types/institution";
 
 const closeModalMock = vi.fn();
 const addInstitutionMock = vi.fn();
@@ -228,6 +229,20 @@ vi.mock("next/navigation", () => ({
 }));
 
 const mockedCreateInstitution = vi.mocked(createInstitution);
+
+const grantAllFieldsExcept = (excluded: string[] = []) => {
+	const fields = INSTITUTION_PERMISSION_FIELDS.filter(
+		(field) => !excluded.includes(field),
+	);
+	mockInstitutionFieldPermissions = {
+		read: [...INSTITUTION_PERMISSION_FIELDS],
+		create: fields,
+		update: fields,
+		delete: [],
+		download: [],
+		pinned: [],
+	};
+};
 const mockedUpdateInstitution = vi.mocked(updateInstitution);
 const mockedShowSuccessToast = vi.mocked(showSuccessToast);
 
@@ -357,6 +372,7 @@ describe("InstitutionFormModal", () => {
 	});
 
 	it("creates a new institution", async () => {
+		grantAllFieldsExcept();
 		render(
 			<InstitutionFormModal
 				mode="create"
@@ -632,6 +648,7 @@ describe("InstitutionFormModal", () => {
 	});
 
 	it("updates an existing institution", async () => {
+		grantAllFieldsExcept();
 		render(
 			<InstitutionFormModal
 				mode="edit"
@@ -707,6 +724,31 @@ describe("InstitutionFormModal", () => {
 		expect(upsertInstitutionMock).toHaveBeenCalledTimes(1);
 		expect(mockedShowSuccessToast).toHaveBeenCalledTimes(1);
 		expect(closeModalMock).toHaveBeenCalledTimes(1);
+	});
+
+	it("does not submit fields the role may only read, so the update is not rejected", async () => {
+		grantAllFieldsExcept(["culture_index_global"]);
+		render(
+			<InstitutionFormModal
+				mode="edit"
+				institution={
+					{
+						id: 2,
+						name: "Existing",
+						address: { id: 9 },
+						categories: [],
+					} as never
+				}
+				routePath="/account/institutions/2/edit"
+			/>,
+		);
+
+		fireEvent.click(screen.getByRole("button", { name: "submit-form" }));
+
+		await waitFor(() => expect(mockedUpdateInstitution).toHaveBeenCalled());
+		const payload = mockedUpdateInstitution.mock.calls[0]?.[0];
+		expect(payload).not.toHaveProperty("culture_index_global");
+		expect(payload).toMatchObject({ id: 2, website: "https://example.com" });
 	});
 
 	it("falls back to grouped account categories when the public category store is empty", () => {
@@ -897,6 +939,7 @@ describe("InstitutionFormModal", () => {
 	});
 
 	it("submits shared_use_allowed as boolean true to the server action", async () => {
+		grantAllFieldsExcept();
 		render(
 			<InstitutionFormModal
 				mode="create"
