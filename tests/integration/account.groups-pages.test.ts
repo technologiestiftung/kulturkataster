@@ -44,7 +44,7 @@ describe("groups pages integration", () => {
 			"@/app/[locale]/account/(dashboard)/groups/[id]/edit/page"
 		);
 		const result = await pageModule.default({
-			params: Promise.resolve({ id: "42" }),
+			params: Promise.resolve({ locale: "de", id: "42" }),
 		});
 
 		expect(result).toMatchObject({

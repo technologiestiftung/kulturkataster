@@ -25,7 +25,7 @@ describe("institution submission pages integration", () => {
 			"@/app/[locale]/account/(dashboard)/submissions/[id]/page"
 		);
 		const result = await pageModule.default({
-			params: Promise.resolve({ id: "123" }),
+			params: Promise.resolve({ locale: "de", id: "123" }),
 		});
 
 		expect(result).toMatchObject({
@@ -56,7 +56,7 @@ describe("institution submission pages integration", () => {
 			"@/app/[locale]/@modal/(.)account/submissions/[id]/edit/page"
 		);
 		const result = await pageModule.default({
-			params: Promise.resolve({ id: "77" }),
+			params: Promise.resolve({ locale: "de", id: "77" }),
 		});
 
 		expect(result).toMatchObject({

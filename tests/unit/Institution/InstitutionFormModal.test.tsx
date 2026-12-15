@@ -276,6 +276,7 @@ describe("InstitutionFormModal", () => {
 			update: [],
 			delete: [],
 			download: [],
+			pinned: [],
 		};
 		mockInstitutionStoreCategories = [
 			{
@@ -448,6 +449,7 @@ describe("InstitutionFormModal", () => {
 			update: [],
 			delete: [],
 			download: [],
+			pinned: [],
 		};
 
 		render(
@@ -485,6 +487,7 @@ describe("InstitutionFormModal", () => {
 			update: [],
 			delete: [],
 			download: [],
+			pinned: [],
 		};
 
 		render(
@@ -505,6 +508,7 @@ describe("InstitutionFormModal", () => {
 			update: [],
 			delete: [],
 			download: [],
+			pinned: [],
 		};
 
 		render(
@@ -526,6 +530,7 @@ describe("InstitutionFormModal", () => {
 			update: [],
 			delete: [],
 			download: [],
+			pinned: [],
 		};
 
 		render(
@@ -554,6 +559,7 @@ describe("InstitutionFormModal", () => {
 			update: [],
 			delete: ["groups"],
 			download: [],
+			pinned: [],
 		};
 
 		render(

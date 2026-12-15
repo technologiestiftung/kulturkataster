@@ -44,6 +44,7 @@ const buildMarkup = () => {
 		],
 		data: [{ id: 1, name: "Alpha", status: "Active" }],
 		getRowKey: (row) => row.id,
+		getSearchableValues: (row) => [row.name, row.status],
 	};
 
 	return renderToStaticMarkup(React.createElement(DataTable<Row>, { config }));
