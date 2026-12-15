@@ -6,6 +6,7 @@ import { applyStyleToLayer } from "@/lib/utils/mapStyleUtils";
 import { getEpsgFromCrs } from "@/lib/utils/mapUtils";
 import { LayerElement, LayerService, ManagedLayer } from "@/types";
 import { applyStyle } from "ol-mapbox-style";
+import Feature from "ol/Feature";
 import GeoJSON from "ol/format/GeoJSON";
 import WMTSCapabilities from "ol/format/WMTSCapabilities";
 import { Layer } from "ol/layer";
@@ -204,8 +205,8 @@ const LayerInitializer: FC = () => {
 				const featureProjection =
 					config?.portalConfig.map.mapView.epsg || "EPSG:3857";
 
-				const vectorSource = new VectorSource({
-					format: new GeoJSON({
+				const vectorSource = new VectorSource<Feature>({
+					format: new GeoJSON<Feature>({
 						dataProjection: dataProjection,
 						featureProjection: featureProjection,
 					}),
