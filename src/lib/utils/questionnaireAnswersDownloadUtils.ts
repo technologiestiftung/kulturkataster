@@ -333,6 +333,7 @@ export async function downloadInstitutionQuestionnaireAnswers({
 	const leadingRows = [
 		["", result.data.institutionName],
 		["Beantwortet am", answeredAtLabel],
+		["institution_id", String(institutionId)],
 	];
 	const rows = buildExportRows(items, leadingRows);
 	const blockRanges = computeBlockRanges(
@@ -390,6 +391,15 @@ export async function downloadInstitutionQuestionnaireAnswersAll({
 			i.isPendingSubmission ? SUBMISSION_STATUS : EXISTING_PLACE_STATUS,
 		),
 	];
+	// A place's id is an Institution id or, while still pending, a Submission id
+	const institutionIdRow = [
+		"institution_id",
+		...institutions.map((i) => (i.isPendingSubmission ? "" : String(i.id))),
+	];
+	const submissionIdRow = [
+		"institution_submission_id",
+		...institutions.map((i) => (i.isPendingSubmission ? String(i.id) : "")),
+	];
 	const items = questions.map((question) => ({
 		step: question.step,
 		cells: [
@@ -404,7 +414,13 @@ export async function downloadInstitutionQuestionnaireAnswersAll({
 		],
 	}));
 
-	const leadingRows = [nameRow, answeredAtRow, statusRow];
+	const leadingRows = [
+		nameRow,
+		answeredAtRow,
+		statusRow,
+		institutionIdRow,
+		submissionIdRow,
+	];
 	const rows = buildExportRows(items, leadingRows);
 	const blockRanges = computeBlockRanges(items, metaData, leadingRows.length);
 
