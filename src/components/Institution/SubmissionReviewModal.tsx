@@ -13,14 +13,12 @@ type SubmissionReviewModalProps = {
 	submissionId: number;
 	returnTo?: string;
 	routePath?: string;
-	shouldRefresh?: boolean;
 };
 
 export function SubmissionReviewModal({
 	submissionId,
 	returnTo,
 	routePath,
-	shouldRefresh,
 }: SubmissionReviewModalProps) {
 	const { t } = useTranslation();
 	const submissions = useAccountStore((state) => state.submissions);
@@ -84,7 +82,6 @@ export function SubmissionReviewModal({
 				submission={submission}
 				returnTo={returnTo}
 				routePath={routePath}
-				shouldRefresh={shouldRefresh}
 			/>
 		);
 	}
@@ -96,7 +93,6 @@ export function SubmissionReviewModal({
 			didResolveSubmission={didResolveSubmission}
 			returnTo={returnTo}
 			routePath={routePath}
-			shouldRefresh={shouldRefresh}
 		/>
 	);
 }

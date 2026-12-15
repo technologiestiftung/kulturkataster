@@ -16,7 +16,6 @@ export default async function EditGroupModal({ params }: PageProps) {
 		<GroupFormModal
 			mode="edit"
 			groupId={String(parsedId)}
-			shouldRefresh={false}
 			routePath={`/account/groups/${parsedId}/edit`}
 		/>
 	);

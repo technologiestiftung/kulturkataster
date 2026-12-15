@@ -17,7 +17,6 @@ export default async function EditInstitutionModal({
 	return (
 		<InstitutionEditModal
 			institutionId={parsedId}
-			shouldRefresh={false}
 			routePath={`/account/institutions/${parsedId}/edit`}
 		/>
 	);

@@ -193,7 +193,8 @@ describe("server actions: claim submissions", () => {
 		expect(txSubmissionDeleteMock).toHaveBeenCalledWith({
 			where: { id: 5 },
 		});
-		expect(revalidateAccountMock).toHaveBeenCalled();
+		// Refresh is done client-side after navigating; server revalidation races it (Next 16.4+)
+		expect(revalidateAccountMock).not.toHaveBeenCalled();
 		expect(result).toEqual({ id: 5, status: "rejected" });
 	});
 
@@ -226,7 +227,7 @@ describe("server actions: claim submissions", () => {
 			where: { id: 6 },
 		});
 		expect(txSubmissionUpdateMock).not.toHaveBeenCalled();
-		expect(revalidateAccountMock).toHaveBeenCalled();
+		expect(revalidateAccountMock).not.toHaveBeenCalled();
 		expect(result).toEqual({ id: 6, status: "approved" });
 	});
 

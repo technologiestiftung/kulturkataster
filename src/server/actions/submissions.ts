@@ -23,7 +23,6 @@ import {
 	requireAllScope,
 	requireScopeOrUser,
 } from "@/server/utils/rbac";
-import { revalidateAccount } from "@/server/utils/actionsUtils";
 import { ClaimSubmission, ClaimSubmissionDetail } from "@/types";
 import {
 	buildInstitutionPermissionFields,
@@ -673,7 +672,6 @@ export async function reviewSubmission(input: SubmissionReviewPayload) {
 										throw error;
 									}
 
-									revalidateAccount();
 									return {
 										id: validatedInput.id,
 										status: "approved" as const,
@@ -1037,7 +1035,6 @@ export async function reviewSubmission(input: SubmissionReviewPayload) {
 								if (standardSubmissionCreatorId) {
 									await sendStandardSubmissionDecisionEmail("approved");
 								}
-								revalidateAccount();
 								return { id: validatedInput.id, status: "approved" as const };
 							}
 
@@ -1130,7 +1127,6 @@ export async function reviewSubmission(input: SubmissionReviewPayload) {
 							) {
 								await sendStandardSubmissionDecisionEmail("rejected");
 							}
-							revalidateAccount();
 							return updated;
 						},
 					),
@@ -1183,7 +1179,6 @@ export async function saveSubmissionNote(input: SubmissionNoteCreatePayload) {
 				if (!updatedSubmission) {
 					throw new Error("Submission not found after saving note.");
 				}
-				revalidateAccount();
 				return updatedSubmission;
 			} catch (error) {
 				logger.error("submission.note_create.db_failed", error, {
@@ -1344,7 +1339,6 @@ export async function reviewClaimSubmission(input: ClaimReviewPayload) {
 										});
 									}
 								}
-								revalidateAccount();
 								return { id: validatedInput.id, status: "rejected" as const };
 							}
 
@@ -1416,7 +1410,6 @@ export async function reviewClaimSubmission(input: ClaimReviewPayload) {
 									});
 								}
 							}
-							revalidateAccount();
 							return { id: validatedInput.id, status: "approved" as const };
 						},
 					),

@@ -14,7 +14,6 @@ import {
 import { roleRepo } from "@/server/data/roleRepo";
 import { Role, RoleActionErrorCode, RoleInput, RoleUpdateInput } from "@/types";
 import { getCurrentUserId } from "@/server/actions/auth";
-import { revalidateAccount } from "../utils/actionsUtils";
 import {
 	runWithServerRequestContext,
 	setRequestContext,
@@ -77,7 +76,6 @@ export async function createRole(
 				});
 				return actionError(classifyRoleActionError(error));
 			}
-			revalidateAccount();
 			return actionOk(role);
 		},
 		{ route: "server_action:roles.createRole" },
@@ -107,7 +105,6 @@ export async function updateRole(
 				});
 				return actionError(classifyRoleActionError(error));
 			}
-			revalidateAccount();
 			return actionOk(role);
 		},
 		{ route: "server_action:roles.updateRole" },
@@ -146,7 +143,6 @@ export async function deleteRole(
 				});
 				return actionError(classifyRoleActionError(error));
 			}
-			revalidateAccount();
 			return actionOk({ id });
 		},
 		{ route: "server_action:roles.deleteRole" },
