@@ -1,5 +1,61 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>technologiestiftung/renovate-config"],
-	"baseBranches": ["staging"]
+	"extends": ["config:best-practices", ":semanticCommits"],
+	"baseBranchPatterns": ["dev"],
+	"timezone": "Europe/Berlin",
+	"description": "Schedule monthly before 6 AM on the 15th",
+	"schedule": ["* 0-5 15 * *"],
+	"minimumReleaseAge": "14 days",
+	"prConcurrentLimit": 8,
+	"packageRules": [
+		{
+			"description": "All patch updates in one PR, merged into dev by Renovate once the CI workflow is green",
+			"matchUpdateTypes": ["patch"],
+			"groupName": "patch",
+			"automerge": true,
+			"platformAutomerge": false
+		},
+		{
+			"description": "Minor updates as one PR per package (monorepos stay grouped), never automerged",
+			"matchUpdateTypes": ["minor"],
+			"automerge": false,
+			"platformAutomerge": false
+		},
+		{
+			"description": "Majors only after approval in the Dependency Dashboard, never automerged",
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true,
+			"automerge": false
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": [
+				"eslint",
+				"@eslint/**",
+				"eslint-plugin-*",
+				"eslint-config-prettier"
+			],
+			"groupName": "eslint"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["prettier", "prettier-plugin-*"],
+			"groupName": "prettier"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["tailwindcss", "@tailwindcss/**", "tw-animate-css"],
+			"groupName": "tailwind"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["typescript"],
+			"groupName": "typescript"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchManagers": ["github-actions"],
+			"groupName": "github actions"
+		}
+	]
 }
