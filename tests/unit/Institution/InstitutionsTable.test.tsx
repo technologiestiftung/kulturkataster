@@ -285,7 +285,7 @@ describe("InstitutionsTable", () => {
 		render(<InstitutionsTable showRowKindFilter />);
 
 		const initialConfig = dataTableMock.mock.calls.at(-1)?.[0] as {
-			toolbarContent: ReactElement;
+			toolbarContent: ReactElement<{ onChange: (value: string) => void }>;
 			data: Array<{ rowKind: string; id: number; name?: string }>;
 		};
 
@@ -301,7 +301,7 @@ describe("InstitutionsTable", () => {
 
 		const submissionConfig = dataTableMock.mock.calls.at(-1)?.[0] as {
 			data: Array<{ rowKind: string; id: number; name?: string }>;
-			toolbarContent: ReactElement;
+			toolbarContent: ReactElement<{ onChange: (value: string) => void }>;
 		};
 		expect(submissionConfig.data.map((row) => row.rowKind)).toEqual([
 			"submission",
@@ -499,6 +499,7 @@ describe("InstitutionsTable", () => {
 			update: [],
 			delete: [],
 			download: [],
+			pinned: [],
 		};
 
 		render(<InstitutionsTable />);
@@ -541,6 +542,7 @@ describe("InstitutionsTable", () => {
 			update: [],
 			delete: [],
 			download: [],
+			pinned: [],
 		};
 
 		render(<InstitutionsTable />);

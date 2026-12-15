@@ -4,6 +4,7 @@ import { useInstitutionFilterCategories } from "@/lib/hooks/useInstitutionFilter
 import { useAccountStore } from "@/lib/store/accountStore";
 import { useInstitutionStore } from "@/lib/store/institutionStore";
 import type { Category } from "@/types/category";
+import { makeChildCategory } from "../../../helpers/categoryFixtures";
 
 const initialAccountState = useAccountStore.getState();
 const initialInstitutionState = useInstitutionStore.getState();
@@ -19,27 +20,27 @@ describe("useInstitutionFilterCategories", () => {
 			id: 1,
 			key: "account_parent",
 			child_categories: [
-				{
+				makeChildCategory({
 					id: 2,
 					key: "connected_child",
 					parent_category_id: 1,
-				},
-				{
+				}),
+				makeChildCategory({
 					id: 3,
 					key: "unconnected_child",
 					parent_category_id: 1,
-				},
+				}),
 			],
 		};
 		const publicParent: Category = {
 			id: 1,
 			key: "account_parent",
 			child_categories: [
-				{
+				makeChildCategory({
 					id: 2,
 					key: "connected_child",
 					parent_category_id: 1,
-				},
+				}),
 			],
 		};
 

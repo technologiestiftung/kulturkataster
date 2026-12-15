@@ -242,7 +242,6 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 				{
 					id: 101,
 					key: "cat-a",
-					label: "Category A",
 					parent_category_id: null,
 					child_categories: [],
 				},
@@ -252,7 +251,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 	});
 
 	it("submits create payload from review step and routes to institution thank-you", async () => {
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		fireEvent.click(
 			screen.getByRole("button", {
@@ -353,7 +357,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 		const draftState = useInstitutionDraftStore.getState();
 		draftState.setStepId("basic");
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		expect(lastFormConfig).toEqual(
 			expect.objectContaining({
@@ -369,7 +378,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 			newCategory: "Atelier,  Probe , Atelier,",
 		});
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		fireEvent.click(
 			screen.getByRole("button", {
@@ -421,7 +435,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 			},
 		});
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		fireEvent.click(
 			screen.getByRole("button", {
@@ -471,7 +490,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 			},
 		});
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		expect(institutionReviewMock).toHaveBeenCalled();
 		const lastCall = institutionReviewMock.mock.calls.at(-1)?.[0] as
@@ -491,7 +515,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 		mockStepperState.canGoNext = true;
 		mockFormSubmitData = { name: "Changed Name" };
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		fireEvent.click(screen.getByRole("button", { name: "mock-form-submit" }));
 
@@ -515,7 +544,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 			contact_person_email: "contact@example.com",
 		};
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		fireEvent.click(screen.getByRole("button", { name: "mock-form-submit" }));
 
@@ -537,7 +571,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 			"address.city": "Berlin",
 		});
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		await waitFor(() => {
 			expect(mockStepperState.setStepValidation).toHaveBeenCalledWith(
@@ -565,7 +604,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 			"address.city": "Berlin",
 		});
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		await waitFor(() => {
 			expect(mockStepperState.setStepValidation).toHaveBeenCalledWith(
@@ -738,7 +782,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 			contact_person_phone: "+49 30 999999",
 		};
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		const reviewProps = institutionReviewMock.mock.calls.at(-1)?.[0] as {
 			onEditSection?: (sectionId: string) => void;
@@ -767,7 +816,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 		mockStepperState.currentStepId = "information";
 		mockStepperState.currentStepIndex = 2;
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		const field = findFieldByName(
 			lastFormConfig?.fields as Array<Record<string, unknown>> | undefined,
@@ -786,7 +840,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 		mockStepperState.currentStepId = "information";
 		mockStepperState.currentStepIndex = 2;
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		const field = findFieldByName(
 			lastFormConfig?.fields as Array<Record<string, unknown>> | undefined,
@@ -804,7 +863,12 @@ describe("InstitutionDraftWizardModal submission workflow", () => {
 		mockStepperState.currentStepId = "information";
 		mockStepperState.currentStepIndex = 2;
 
-		render(<InstitutionDraftWizardModal routePath="/institution/submission" />);
+		render(
+			<InstitutionDraftWizardModal
+				profile={null}
+				routePath="/institution/submission"
+			/>,
+		);
 
 		const field = findFieldByName(
 			lastFormConfig?.fields as Array<Record<string, unknown>> | undefined,

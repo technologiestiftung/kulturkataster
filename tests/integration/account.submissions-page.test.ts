@@ -11,7 +11,7 @@ describe("account submissions page integration", () => {
 			"@/app/[locale]/account/(dashboard)/submissions/[id]/page"
 		);
 		const result = await pageModule.default({
-			params: Promise.resolve({ id: "88" }),
+			params: Promise.resolve({ locale: "de", id: "88" }),
 		});
 
 		expect(result).toMatchObject({

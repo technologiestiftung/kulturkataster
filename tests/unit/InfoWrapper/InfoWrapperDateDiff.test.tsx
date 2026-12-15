@@ -2,6 +2,11 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { InfoWrapper } from "@/components/InfoWrapper/InfoWrapper";
 import type { InfoWrapperConfig } from "@/components/InfoWrapper/types";
+import type { Institution } from "@/types";
+
+// Submission payloads arrive JSON-serialized: dates as strings, addresses partial
+const asSerialized = (data: Record<string, unknown>) =>
+	data as Partial<Institution>;
 
 vi.mock("react-i18next", () => ({
 	useTranslation: (ns?: string) => ({
@@ -44,7 +49,7 @@ describe("InfoWrapper date review diffs", () => {
 	it("keeps hook order stable when fields appear after rerender", () => {
 		const { rerender } = render(
 			<InfoWrapper
-				data={{}}
+				data={asSerialized({})}
 				config={{
 					fields: [
 						{
@@ -65,13 +70,13 @@ describe("InfoWrapper date review diffs", () => {
 
 		rerender(
 			<InfoWrapper
-				data={{
+				data={asSerialized({
 					name: "Directly loaded submission",
 					address: {
 						street: "Main Street",
 						city: "Berlin",
 					},
-				}}
+				})}
 				config={{
 					fields: [
 						{
@@ -99,12 +104,12 @@ describe("InfoWrapper date review diffs", () => {
 	it("renders address fields when only permitted address subfields are present", () => {
 		render(
 			<InfoWrapper
-				data={{
+				data={asSerialized({
 					address: {
 						street: "Main Street",
 						city: "Berlin",
 					},
-				}}
+				})}
 				config={{
 					fields: [
 						{
@@ -124,7 +129,7 @@ describe("InfoWrapper date review diffs", () => {
 	it("does not show an edited address when new data omits unchanged district", () => {
 		render(
 			<InfoWrapper
-				data={{
+				data={asSerialized({
 					name: "Wolf Kino",
 					address: {
 						street: "Weserstraße",
@@ -133,8 +138,8 @@ describe("InfoWrapper date review diffs", () => {
 						city: "Berlin",
 						district: "Neukölln",
 					},
-				}}
-				newData={{
+				})}
+				newData={asSerialized({
 					name: "Wolf Kino",
 					address: {
 						street: "Weserstraße",
@@ -142,7 +147,7 @@ describe("InfoWrapper date review diffs", () => {
 						zipcode: "12047",
 						city: "Berlin",
 					},
-				}}
+				})}
 				config={{
 					fields: [
 						{
@@ -162,14 +167,14 @@ describe("InfoWrapper date review diffs", () => {
 	it("marks date and year fields as edited when the underlying date changes", () => {
 		render(
 			<InfoWrapper
-				data={{
+				data={asSerialized({
 					rental_contract_end: "2030-01-01",
 					established_since: "2008-01-01",
-				}}
-				newData={{
+				})}
+				newData={asSerialized({
 					rental_contract_end: "2030-12-31",
 					established_since: "2008-12-31",
-				}}
+				})}
 				config={config}
 			/>,
 		);
@@ -182,12 +187,12 @@ describe("InfoWrapper date review diffs", () => {
 	it("marks removed date values in review", () => {
 		render(
 			<InfoWrapper
-				data={{
+				data={asSerialized({
 					rental_contract_end: "2030-01-01",
-				}}
-				newData={{
+				})}
+				newData={asSerialized({
 					rental_contract_end: "",
-				}}
+				})}
 				config={{
 					fields: [config.fields[0]],
 				}}
@@ -200,10 +205,10 @@ describe("InfoWrapper date review diffs", () => {
 	it("marks added date values in review", () => {
 		render(
 			<InfoWrapper
-				data={{}}
-				newData={{
+				data={asSerialized({})}
+				newData={asSerialized({
 					rental_contract_end: "2030-12-31",
-				}}
+				})}
 				config={{
 					fields: [config.fields[0]],
 				}}

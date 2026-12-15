@@ -8,6 +8,7 @@ import {
 	getSortedSubcategories,
 } from "@/lib/utils/filterUtils";
 import type { Category } from "@/types";
+import { makeChildCategory } from "../../../helpers/categoryFixtures";
 
 const translators: Record<"de" | "en", TFunction> = {} as never;
 
@@ -73,7 +74,9 @@ describe("getSortedSubcategories", () => {
 		const parent: Category = {
 			id: 1,
 			key: "parent",
-			child_categories: toCategories(["museums", "libraries", "studios"]),
+			child_categories: ["museums", "libraries", "studios"].map((key, index) =>
+				makeChildCategory({ id: index + 1, key }),
+			),
 		};
 		const sorted = getSortedSubcategories(
 			parent,
