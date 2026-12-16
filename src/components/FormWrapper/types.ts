@@ -36,11 +36,7 @@ export type FieldType =
 	| "section";
 
 export type PermissionAction =
-	| "read"
-	| "create"
-	| "update"
-	| "delete"
-	| "download";
+	"read" | "create" | "update" | "delete" | "download";
 export type PermissionScope = "own" | "all";
 
 // Lets users add an entry that is not in the list yet; the parent adds the returned value to `options`.
@@ -248,9 +244,7 @@ type FormWrapperNonSectionFieldConfig = {
 		defaultCollapsed?: boolean;
 		categorySectionMode?: "filter" | "selection";
 		parentCategorySelectionBehavior?:
-			| "select-all-children"
-			| "parent-only"
-			| "last-child-only";
+			"select-all-children" | "parent-only" | "last-child-only";
 		selectionEmptyLabel?: string;
 	};
 	addressMap?: {
@@ -315,8 +309,7 @@ type FormWrapperNonSectionFieldConfig = {
 };
 
 export type FormWrapperFieldConfig =
-	| FormWrapperSectionFieldConfig
-	| FormWrapperNonSectionFieldConfig;
+	FormWrapperSectionFieldConfig | FormWrapperNonSectionFieldConfig;
 
 export interface FormWrapperConfig {
 	// Fields can be regular fields or section fields with nested fields

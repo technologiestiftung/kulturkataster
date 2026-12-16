@@ -834,8 +834,7 @@ describe("ActivityList filters", () => {
 		);
 
 		let resolveFetch:
-			| ((value: { audits: never[]; hasMore: boolean }) => void)
-			| undefined;
+			((value: { audits: never[]; hasMore: boolean }) => void) | undefined;
 		vi.mocked(getEntityAuditsPage).mockReturnValueOnce(
 			new Promise((resolve) => {
 				resolveFetch = resolve;

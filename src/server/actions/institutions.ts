@@ -37,10 +37,7 @@ import {
 import { logger } from "@/server/logging/logger";
 
 export type InstitutionActionErrorCode =
-	| "notFound"
-	| "forbidden"
-	| "invalidInput"
-	| "unexpected";
+	"notFound" | "forbidden" | "invalidInput" | "unexpected";
 
 const classifyInstitutionActionError = (
 	error: unknown,

@@ -126,9 +126,7 @@ export function getBlockMeta(
 ): { title: string; description?: string } {
 	const meta =
 		(questionnaire.meta_data as
-			| { blocks?: Record<string, BlockMeta> }
-			| null
-			| undefined) ?? {};
+			{ blocks?: Record<string, BlockMeta> } | null | undefined) ?? {};
 	const block = meta.blocks?.[String(step)];
 	const fallbackTitle = `Themenblock ${step}`;
 	return {

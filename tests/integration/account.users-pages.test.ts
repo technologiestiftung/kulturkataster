@@ -26,9 +26,8 @@ describe("users pages integration", () => {
 	});
 
 	it("renders users dashboard page with UsersTable", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/users/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/users/page");
 		const result = pageModule.default();
 		const suspense = result.props.children.props.children;
 
@@ -38,9 +37,8 @@ describe("users pages integration", () => {
 	});
 
 	it("renders create user page with proper UserFormModal props", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/users/new/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/users/new/page");
 		const result = pageModule.default();
 
 		expect(result).toMatchObject({
@@ -54,9 +52,8 @@ describe("users pages integration", () => {
 	});
 
 	it("renders edit user page with user id from route params", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/users/[id]/edit/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/users/[id]/edit/page");
 		const result = await pageModule.default({
 			params: Promise.resolve({ id: "user-42" }),
 		});
@@ -77,9 +74,8 @@ describe("users pages integration", () => {
 			{ submission: { id: 10 } },
 		]);
 
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/users/[id]/review/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/users/[id]/review/page");
 		const result = await pageModule.default({
 			params: Promise.resolve({ id: "user-42" }),
 		});

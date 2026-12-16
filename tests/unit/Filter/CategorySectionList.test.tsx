@@ -56,9 +56,7 @@ function CategorySectionListHarness({
 }: {
 	categoryGroups?: Category[];
 	parentCategorySelectionBehavior?:
-		| "select-all-children"
-		| "parent-only"
-		| "last-child-only";
+		"select-all-children" | "parent-only" | "last-child-only";
 	categorySectionMode?: "filter" | "selection";
 }) {
 	const [filters, setFilters] = useState<FilterState>({

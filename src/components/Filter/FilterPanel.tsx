@@ -37,9 +37,7 @@ export type FilterPanelProps = {
 	defaultCollapsed?: boolean;
 	categorySectionMode?: "filter" | "selection";
 	parentCategorySelectionBehavior?:
-		| "select-all-children"
-		| "parent-only"
-		| "last-child-only";
+		"select-all-children" | "parent-only" | "last-child-only";
 	selectionEmptyLabel?: string;
 };
 

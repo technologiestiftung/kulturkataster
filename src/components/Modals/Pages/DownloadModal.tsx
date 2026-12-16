@@ -97,9 +97,9 @@ export function DownloadModal({
 		!isLoggedIn &&
 		Boolean(
 			guestData.vorname &&
-				guestData.nachname &&
-				guestData.email &&
-				guestData.datenverwendung,
+			guestData.nachname &&
+			guestData.email &&
+			guestData.datenverwendung,
 		);
 	const canDownload =
 		hasAcceptedDataUseAgreement &&

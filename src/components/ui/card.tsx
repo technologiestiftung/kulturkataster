@@ -21,7 +21,8 @@ const cardVariants = cva("text-card-foreground", {
 });
 
 export interface CardProps
-	extends React.HTMLAttributes<HTMLDivElement>,
+	extends
+		React.HTMLAttributes<HTMLDivElement>,
 		VariantProps<typeof cardVariants> {}
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
@@ -80,7 +81,8 @@ const cardContentVariants = cva("", {
 });
 
 export interface CardContentProps
-	extends React.HTMLAttributes<HTMLDivElement>,
+	extends
+		React.HTMLAttributes<HTMLDivElement>,
 		VariantProps<typeof cardContentVariants> {}
 
 const CardContent = React.forwardRef<HTMLDivElement, CardContentProps>(

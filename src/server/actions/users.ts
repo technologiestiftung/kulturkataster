@@ -39,11 +39,7 @@ import {
 } from "@/server/logging/requestContext";
 
 export type UserActionErrorCode =
-	| "emailTaken"
-	| "notFound"
-	| "forbidden"
-	| "invalidInput"
-	| "unexpected";
+	"emailTaken" | "notFound" | "forbidden" | "invalidInput" | "unexpected";
 
 export type UserEmailTemplateOption = EmailTemplateOption;
 

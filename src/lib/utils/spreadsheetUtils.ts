@@ -56,8 +56,7 @@ export function parseSpreadsheet(data: ArrayBuffer): ParsedRows {
 		cellFormula: false,
 	});
 	const sheet = workbook.Sheets[workbook.SheetNames[0] ?? ""] as
-		| XLSX.DenseWorkSheet
-		| undefined;
+		XLSX.DenseWorkSheet | undefined;
 	if (!sheet) throw new Error("Spreadsheet has no worksheet");
 
 	const allRows = readSheetRows(sheet);

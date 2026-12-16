@@ -28,9 +28,8 @@ describe("institutions pages integration", () => {
 	it("renders institutions dashboard page with InstitutionsTable", async () => {
 		const previousFlag = process.env.INSTITUTION_TABLE_ROW_KIND_FILTER_ENABLED;
 		process.env.INSTITUTION_TABLE_ROW_KIND_FILTER_ENABLED = "true";
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/institutions/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/institutions/page");
 		const result = pageModule.default();
 		const suspense = result.props.children.props.children;
 		if (previousFlag === undefined) {
@@ -48,9 +47,8 @@ describe("institutions pages integration", () => {
 	});
 
 	it("renders create institution page with proper modal props", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/institutions/new/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/institutions/new/page");
 		const result = pageModule.default();
 
 		expect(result).toMatchObject({
@@ -64,9 +62,8 @@ describe("institutions pages integration", () => {
 	});
 
 	it("renders edit institution page with institution id", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/institutions/[id]/edit/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/institutions/[id]/edit/page");
 		const result = await pageModule.default({
 			params: Promise.resolve({ locale: "de", id: "42" }),
 		});
@@ -82,9 +79,8 @@ describe("institutions pages integration", () => {
 	});
 
 	it("renders submission review page with SubmissionReviewModal", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/@modal/(.)account/submissions/[id]/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/@modal/(.)account/submissions/[id]/page");
 		const result = await pageModule.default({
 			params: Promise.resolve({ locale: "de", id: "77" }),
 		});

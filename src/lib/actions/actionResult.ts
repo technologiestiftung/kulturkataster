@@ -1,6 +1,5 @@
 export type ActionResult<T, E extends string = string> =
-	| { ok: true; data: T }
-	| { ok: false; error: E };
+	{ ok: true; data: T } | { ok: false; error: E };
 
 export const actionOk = <T>(data: T): ActionResult<T, never> => ({
 	ok: true,

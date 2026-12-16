@@ -21,9 +21,8 @@ vi.mock("@/server/actions/auth", () => ({
 
 describe("institution submission pages integration", () => {
 	it("renders account submission review page with parsed id", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/submissions/[id]/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/submissions/[id]/page");
 		const result = await pageModule.default({
 			params: Promise.resolve({ locale: "de", id: "123" }),
 		});
@@ -38,9 +37,8 @@ describe("institution submission pages integration", () => {
 	});
 
 	it("renders public submission page with InstitutionDraftWizardModal", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/institution/(form)/submission/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/institution/(form)/submission/page");
 		const result = await pageModule.default();
 
 		expect(result).toMatchObject({
@@ -52,9 +50,8 @@ describe("institution submission pages integration", () => {
 	});
 
 	it("renders account submission edit modal page with parsed id", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/@modal/(.)account/submissions/[id]/edit/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/@modal/(.)account/submissions/[id]/edit/page");
 		const result = await pageModule.default({
 			params: Promise.resolve({ locale: "de", id: "77" }),
 		});

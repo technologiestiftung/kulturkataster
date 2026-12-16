@@ -338,10 +338,7 @@ export async function getLinkedQuestionnaireAnswersCount(submissionId: number) {
 }
 
 export type QuestionnaireAnswersExportErrorCode =
-	| "forbidden"
-	| "noAnswers"
-	| "noOpenQuestionnaireAnswers"
-	| "unexpected";
+	"forbidden" | "noAnswers" | "noOpenQuestionnaireAnswers" | "unexpected";
 
 // Admin-only: builds the rows behind the "download questionnaire answers"
 // button on an institution — one row per answered question, using the
