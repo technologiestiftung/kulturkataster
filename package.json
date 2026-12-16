@@ -108,8 +108,8 @@
 		"@tailwindcss/oxide-linux-x64-gnu": "^4.1.11"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^20.0.0",
-		"@commitlint/config-conventional": "^20.0.0",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
 		"@eslint/eslintrc": "^3",
 		"@playwright/test": "^1.57.0",
 		"@svgr/webpack": "^8.1.0",
