@@ -73,7 +73,8 @@ describe("LikertScale", () => {
 		const line = container.querySelector<HTMLElement>('[aria-hidden="true"]');
 
 		// Half of one of five columns sharing the row minus four 0.5rem gaps.
-		expect(line?.style.left).toBe("calc(0.1 * (100% - 2rem))");
+		// Browsers (and jsdom 31+) serialize calc(0.1 * (100% - 2rem)) in simplified form
+		expect(line?.style.left).toBe("calc(10% - 0.2rem)");
 		expect(line?.style.right).toBe(line?.style.left);
 	});
 
