@@ -64,7 +64,7 @@
 		"@radix-ui/react-switch": "^1.2.5",
 		"@radix-ui/react-tabs": "^1.1.13",
 		"@radix-ui/react-tooltip": "^1.2.7",
-		"@supabase/ssr": "^0.6.1",
+		"@supabase/ssr": "^0.12.7",
 		"@supabase/supabase-js": "^2.52.0",
 		"@tanstack/match-sorter-utils": "^8.19.4",
 		"@tanstack/react-table": "^8.21.3",
