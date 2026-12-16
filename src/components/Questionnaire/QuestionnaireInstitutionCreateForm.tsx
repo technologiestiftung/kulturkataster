@@ -26,8 +26,7 @@ const hasSelectedOrProposedCategory = (
 	formData: Record<string, unknown>,
 ): boolean => {
 	const filters = value as
-		| { category_keys?: string[]; child_category_keys?: string[] }
-		| undefined;
+		{ category_keys?: string[]; child_category_keys?: string[] } | undefined;
 	const hasSelectedCategories =
 		(filters?.category_keys?.length ?? 0) > 0 ||
 		(filters?.child_category_keys?.length ?? 0) > 0;

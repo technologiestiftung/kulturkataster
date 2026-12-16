@@ -45,9 +45,8 @@ describe("MobileMenuModal language toggle", () => {
 		navigationState.locale = "de";
 		// Fresh module state, so no origin leaks between tests.
 		vi.resetModules();
-		({ MobileMenuModal } = await import(
-			"@/components/Modals/Pages/MobileMenuModal"
-		));
+		({ MobileMenuModal } =
+			await import("@/components/Modals/Pages/MobileMenuModal"));
 		({ ViewModeToggle } = await import("@/components/Menu/ViewModeToggle"));
 	});
 

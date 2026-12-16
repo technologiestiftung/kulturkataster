@@ -20,10 +20,7 @@ import {
 import { logger } from "@/server/logging/logger";
 
 export type GroupActionErrorCode =
-	| "nameTaken"
-	| "notFound"
-	| "forbidden"
-	| "unexpected";
+	"nameTaken" | "notFound" | "forbidden" | "unexpected";
 
 const classifyGroupActionError = (error: unknown): GroupActionErrorCode => {
 	const errorCode = getActionErrorCode(error);

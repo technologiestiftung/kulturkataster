@@ -16,10 +16,7 @@ import type {
 } from "@/generated/prisma";
 
 export type ActivityStatus =
-	| AuditActivityStatus
-	| "active"
-	| "inactive"
-	| "banned";
+	AuditActivityStatus | "active" | "inactive" | "banned";
 export type ActivityEventType = "create" | "assign" | "status_change";
 
 export interface Activity {

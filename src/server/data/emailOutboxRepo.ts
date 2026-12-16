@@ -6,11 +6,7 @@ import type {
 } from "@/server/email/sendTemplatedEmail";
 
 export type EmailOutboxStatus =
-	| "pending"
-	| "sending"
-	| "accepted"
-	| "sent"
-	| "failed";
+	"pending" | "sending" | "accepted" | "sent" | "failed";
 
 export type EmailOutboxItem = {
 	id: string;

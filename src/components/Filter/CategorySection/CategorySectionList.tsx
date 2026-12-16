@@ -22,9 +22,7 @@ export type CategorySectionListProps = {
 	defaultCollapsed?: boolean;
 	categorySectionMode?: "filter" | "selection";
 	parentCategorySelectionBehavior?:
-		| "select-all-children"
-		| "parent-only"
-		| "last-child-only";
+		"select-all-children" | "parent-only" | "last-child-only";
 	selectionEmptyLabel?: string;
 	showHeader?: boolean;
 };
@@ -141,9 +139,9 @@ export const CategorySectionList: FC<CategorySectionListProps> = ({
 
 		return Boolean(
 			lastSubcategory &&
-				selectedSubcategoriesInGroup.some(
-					(subcategory) => subcategory.key === lastSubcategory.key,
-				),
+			selectedSubcategoriesInGroup.some(
+				(subcategory) => subcategory.key === lastSubcategory.key,
+			),
 		);
 	};
 

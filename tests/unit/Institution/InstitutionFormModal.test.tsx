@@ -850,8 +850,7 @@ describe("InstitutionFormModal", () => {
 		});
 
 		const basicSection = lastFormConfig?.fields?.[0] as
-			| { fields?: Array<Record<string, unknown>> }
-			| undefined;
+			{ fields?: Array<Record<string, unknown>> } | undefined;
 		const nameField = basicSection?.fields?.find(
 			(field) => field.name === "name",
 		) as
@@ -936,8 +935,7 @@ describe("InstitutionFormModal", () => {
 
 		expect(detailsSection).toBeDefined();
 		const condition = detailsSection?.condition as
-			| ((data: Record<string, unknown>) => boolean)
-			| undefined;
+			((data: Record<string, unknown>) => boolean) | undefined;
 
 		expect(condition?.({ shared_use_allowed: true })).toBe(true);
 		expect(condition?.({ shared_use_allowed: false })).toBe(false);
