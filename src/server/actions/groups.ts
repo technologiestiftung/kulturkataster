@@ -13,7 +13,6 @@ import {
 } from "@/server/utils/rbac";
 import { getCurrentUserId } from "@/server/actions/auth";
 import { groupRepo } from "@/server/data/groupRepo";
-import { revalidateAccount } from "../utils/actionsUtils";
 import {
 	runWithServerRequestContext,
 	setRequestContext,
@@ -90,7 +89,6 @@ export async function createGroup(
 				});
 				return actionError(classifyGroupActionError(error));
 			}
-			revalidateAccount();
 			return actionOk(group);
 		},
 		{ route: "server_action:groups.createGroup" },
@@ -125,7 +123,6 @@ export async function updateGroup(
 				});
 				return actionError(classifyGroupActionError(error));
 			}
-			revalidateAccount();
 			return actionOk(group);
 		},
 		{ route: "server_action:groups.updateGroup" },
@@ -154,7 +151,6 @@ export async function deleteGroup(
 				});
 				return actionError(classifyGroupActionError(error));
 			}
-			revalidateAccount();
 			return actionOk({ id });
 		},
 		{ route: "server_action:groups.deleteGroup" },

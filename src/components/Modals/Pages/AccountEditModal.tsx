@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/navigation";
 import { Modal } from "@/components/Modals/Modal";
 import { AccountEditForm } from "@/components/Account/AccountEditForm";
 import { showSuccessToast } from "@/lib/utils/feedbackToast";
@@ -24,6 +25,7 @@ export function AccountEditModal({
 	lastName,
 }: AccountEditModalProps) {
 	const { t } = useTranslation();
+	const router = useRouter();
 	const handleClose = useRoutedModalClose({ returnTo });
 
 	return (
@@ -43,6 +45,8 @@ export function AccountEditModal({
 					onCancel={handleClose}
 					onSuccess={() => {
 						handleClose();
+						// Refresh after navigating: a server-side revalidatePath would race the close (Next 16.4+)
+						router.refresh();
 						showSuccessToast(
 							t("common.auth.accountEdit.successTitle"),
 							t("common.auth.accountEdit.successDescription"),

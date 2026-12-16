@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Modal } from "@/components/Modals/Modal";
@@ -25,7 +26,6 @@ type InstitutionEditModalProps = {
 	submitLabel?: string;
 	submitting?: boolean;
 	closeOnSubmit?: boolean;
-	shouldRefresh?: boolean;
 };
 
 export function InstitutionEditModal({
@@ -37,9 +37,9 @@ export function InstitutionEditModal({
 	submitLabel,
 	submitting,
 	closeOnSubmit,
-	shouldRefresh = false,
 }: InstitutionEditModalProps) {
 	const { t } = useTranslation();
+	const router = useRouter();
 	const institutions = useAccountStore((state) => state.institutions);
 	const activeInstitutionEdit = useAccountStore(
 		(state) => state.activeInstitutionEdit,
@@ -113,6 +113,7 @@ export function InstitutionEditModal({
 		);
 		if (deleteResult.ok) {
 			removeInstitution(resolvedInstitutionWithFallback.id);
+			router.refresh();
 			triggerAccountRefresh(["institutions", "entityAudits"]);
 			showSuccessToast(
 				t("content.institutionFormModal.feedback.delete.title"),
@@ -215,7 +216,6 @@ export function InstitutionEditModal({
 				submitLabel={submitLabel}
 				submitting={submitting}
 				closeOnSubmit={closeOnSubmit}
-				shouldRefresh={shouldRefresh}
 				onDelete={handleDelete}
 				deleteConfig={{
 					confirmDescription: t(

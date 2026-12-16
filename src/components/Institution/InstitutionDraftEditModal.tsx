@@ -300,7 +300,6 @@ export function InstitutionDraftEditModal({
 			}}
 			closeOnSubmit
 			submitLabel={t("content.institutionFormModal.actions.save")}
-			shouldRefresh={shouldRefresh}
 		/>
 	);
 }

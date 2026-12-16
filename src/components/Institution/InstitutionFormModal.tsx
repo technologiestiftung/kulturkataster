@@ -81,7 +81,6 @@ type InstitutionFormModalProps = {
 	submitLabel?: string;
 	submitting?: boolean;
 	closeOnSubmit?: boolean;
-	shouldRefresh?: boolean;
 	onDelete?: () => void | Promise<void>;
 	deleteConfig?: {
 		buttonLabel?: string;
@@ -192,7 +191,6 @@ const useInstitutionSubmit = (
 	categoryGroups: Category[],
 	onClose: () => void,
 	onSuccess: (mode: InstitutionFormModalProps["mode"]) => void,
-	shouldRefresh: boolean,
 	onError: (message: string) => void,
 	permissionContext: InstitutionFormModalProps["permissionContext"],
 	assignmentSubmitAccess: AssignmentSubmitAccess,
@@ -265,10 +263,9 @@ const useInstitutionSubmit = (
 
 			onSuccess(mode);
 			onClose();
+			// Refresh after navigating: a server-side revalidatePath would race the close (Next 16.4+)
+			router.refresh();
 			triggerAccountRefresh(["institutions", "entityAudits"]);
-			if (shouldRefresh) {
-				router.refresh();
-			}
 		} catch (error) {
 			reportClientTelemetry({
 				level: "error",
@@ -1421,7 +1418,6 @@ export function InstitutionFormModal({
 	submitLabel,
 	submitting: submittingProp,
 	closeOnSubmit,
-	shouldRefresh = false,
 	onDelete,
 	deleteConfig,
 	closeConfirmation,
@@ -1605,7 +1601,6 @@ export function InstitutionFormModal({
 		categoryGroups,
 		resolvedClose,
 		handleSuccess,
-		shouldRefresh,
 		(errorCode) => setSubmitError(translateInstitutionFormError(t, errorCode)),
 		permissionContext,
 		assignmentSubmitAccess,

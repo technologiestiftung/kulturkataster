@@ -35,7 +35,6 @@ import { UserTemplateEmailPanel } from "./UserTemplateEmailPanel";
 type UserFormModalProps = {
 	mode: "create" | "edit";
 	userId?: string;
-	shouldRefresh?: boolean;
 	routePath?: string;
 	returnTo?: string;
 };
@@ -164,7 +163,6 @@ const useUserSubmit = (
 	userId: string | undefined,
 	onClose: () => void,
 	onSuccess: (mode: UserFormModalProps["mode"]) => void,
-	shouldRefresh: boolean,
 	onError: (message: string) => void,
 ) => {
 	const router = useRouter();
@@ -234,10 +232,9 @@ const useUserSubmit = (
 
 			onSuccess(mode);
 			onClose();
+			// Refresh after navigating: a server-side revalidatePath would race the close (Next 16.4+)
+			router.refresh();
 			triggerAccountRefresh(["users", "entityAudits"]);
-			if (shouldRefresh) {
-				router.refresh();
-			}
 		} catch (error) {
 			const message =
 				error instanceof Error
@@ -514,10 +511,10 @@ const renderDialogBody = (
 export function UserFormModal({
 	mode,
 	userId,
-	shouldRefresh = false,
 	routePath,
 	returnTo,
 }: UserFormModalProps) {
+	const router = useRouter();
 	const { t } = useTranslation();
 	const { t: tCommon } = useTranslation();
 	const { t: tEnum, i18n } = useTranslation();
@@ -580,7 +577,6 @@ export function UserFormModal({
 		userId,
 		handleClose,
 		handleSuccess,
-		shouldRefresh,
 		(errorCode) => setSubmitError(translateUserFormError(t, errorCode)),
 	);
 
@@ -700,6 +696,7 @@ export function UserFormModal({
 									return;
 								}
 								handleClose();
+								router.refresh();
 								triggerAccountRefresh(["users", "entityAudits"]);
 								try {
 									queueMicrotask(() => {

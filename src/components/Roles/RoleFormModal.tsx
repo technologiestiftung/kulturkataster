@@ -37,7 +37,6 @@ import { triggerAccountRefresh } from "@/components/Account/AccountAutoRefresh";
 type RoleFormModalProps = {
 	mode: "create" | "edit";
 	roleId?: string;
-	shouldRefresh?: boolean;
 	routePath?: string;
 	returnTo?: string;
 };
@@ -392,7 +391,6 @@ const useRoleSubmit = (
 	numericRoleId: number | undefined,
 	onClose: () => void,
 	onSuccess: (mode: RoleFormModalProps["mode"]) => void,
-	shouldRefresh: boolean,
 	onError: (errorCode: RoleActionErrorCode) => void,
 	fieldOrder: readonly string[],
 ) => {
@@ -447,10 +445,9 @@ const useRoleSubmit = (
 
 			onSuccess(mode);
 			onClose();
+			// Refresh after navigating: a server-side revalidatePath would race the close (Next 16.4+)
+			router.refresh();
 			triggerAccountRefresh(["roles", "entityAudits"]);
-			if (shouldRefresh) {
-				router.refresh();
-			}
 		} catch {
 			onError("unexpected");
 		} finally {
@@ -633,10 +630,10 @@ const renderDialogBody = (
 export function RoleFormModal({
 	mode,
 	roleId,
-	shouldRefresh = false,
 	routePath,
 	returnTo,
 }: RoleFormModalProps) {
+	const router = useRouter();
 	const { t } = useTranslation();
 	const roles = useAccountStore((state) => state.roles);
 	const removeRoleFromStore = useAccountStore((state) => state.removeRole);
@@ -691,7 +688,6 @@ export function RoleFormModal({
 		numericRoleId,
 		handleClose,
 		handleSuccess,
-		shouldRefresh,
 		(errorCode) => setSubmitError(translateRoleFormError(t, errorCode)),
 		fieldOrder,
 	);
@@ -794,6 +790,7 @@ export function RoleFormModal({
 									return;
 								}
 								handleClose();
+								router.refresh();
 								triggerAccountRefresh(["roles", "entityAudits"]);
 								try {
 									queueMicrotask(() => {

@@ -16,7 +16,6 @@ export default async function EditRoleModal({ params }: PageProps) {
 		<RoleFormModal
 			mode="edit"
 			roleId={String(parsedId)}
-			shouldRefresh={false}
 			routePath={`/account/roles/${parsedId}/edit`}
 		/>
 	);
