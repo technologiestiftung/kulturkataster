@@ -7,11 +7,10 @@ vi.mock("@/components/Institution/SubmissionReviewModal", () => ({
 
 describe("account submissions page integration", () => {
 	it("renders SubmissionReviewModal with parsed submission id", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/submissions/[id]/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/submissions/[id]/page");
 		const result = await pageModule.default({
-			params: Promise.resolve({ id: "88" }),
+			params: Promise.resolve({ locale: "de", id: "88" }),
 		});
 
 		expect(result).toMatchObject({

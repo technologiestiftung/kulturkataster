@@ -2,10 +2,6 @@ import { InstitutionFormModal } from "@/components/Institution/InstitutionFormMo
 
 export default function NewInstitutionModal() {
 	return (
-		<InstitutionFormModal
-			mode="create"
-			shouldRefresh={false}
-			routePath="/account/institutions/new"
-		/>
+		<InstitutionFormModal mode="create" routePath="/account/institutions/new" />
 	);
 }

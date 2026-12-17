@@ -96,8 +96,7 @@ type InfoWrapperNonSectionFieldConfig = InfoWrapperBaseFieldConfig & {
 };
 
 export type InfoWrapperFieldConfig =
-	| InfoWrapperSectionFieldConfig
-	| InfoWrapperNonSectionFieldConfig;
+	InfoWrapperSectionFieldConfig | InfoWrapperNonSectionFieldConfig;
 
 export interface InfoWrapperConfig {
 	fields: InfoWrapperFieldConfig[];

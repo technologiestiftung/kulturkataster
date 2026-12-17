@@ -106,9 +106,10 @@ describe("downloadInstitutions permission resolution", () => {
 				)[key] ?? key,
 		});
 
-		expect(getDownloadReadableFieldsMock).toHaveBeenCalledWith("institution", [
-			2646,
-		]);
+		expect(getDownloadReadableFieldsMock).toHaveBeenCalledWith(
+			"institution",
+			[2646],
+		);
 		const csv = await blobArg?.text();
 		expect(csv).toContain("E-Mail");
 		expect(csv).toContain("Telefon");

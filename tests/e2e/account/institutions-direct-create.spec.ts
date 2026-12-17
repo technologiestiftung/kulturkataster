@@ -320,23 +320,22 @@ test.describe("institution direct create form", () => {
 
 		await fillRequiredById(page, "legal_form", expected.legalForm);
 		await selectOptionById(page, "funding_type", expected.fundingType);
-		const addFundingSourceButton = page
-			.getByRole("button")
-			.filter({ hasText: /hinzuf|add/i })
-			.first();
-		if ((await addFundingSourceButton.count()) > 0) {
-			await addFundingSourceButton.click();
-			await selectOptionById(
-				page,
-				"funding_sources-0-source",
-				expected.fundingSource,
-			);
-			await fillRequiredById(
-				page,
-				"funding_sources-0-description",
-				expected.fundingSourceDescription,
-			);
-		}
+		// Wait for the button: the reopen check below always expects a funding source
+		const addFundingSourceButton = page.getByRole("button", {
+			name: "Finanzierungsquelle hinzufügen",
+		});
+		await expect(addFundingSourceButton).toBeVisible({ timeout: 15_000 });
+		await addFundingSourceButton.click();
+		await selectOptionById(
+			page,
+			"funding_sources-0-source",
+			expected.fundingSource,
+		);
+		await fillRequiredById(
+			page,
+			"funding_sources-0-description",
+			expected.fundingSourceDescription,
+		);
 		await fillRequiredById(
 			page,
 			"established_since",

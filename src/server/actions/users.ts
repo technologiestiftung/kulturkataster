@@ -17,7 +17,6 @@ import { userRepo } from "@/server/data/userRepo";
 import { createAdminClient, createClient } from "@/server/supabase/server";
 import type { UserFormInput } from "@/types/user";
 import type { User } from "@/types/user";
-import { revalidateAccount } from "../utils/actionsUtils";
 import { requireScopeOrUser } from "@/server/utils/rbac";
 import {
 	RoleEmailDecision,
@@ -40,11 +39,7 @@ import {
 } from "@/server/logging/requestContext";
 
 export type UserActionErrorCode =
-	| "emailTaken"
-	| "notFound"
-	| "forbidden"
-	| "invalidInput"
-	| "unexpected";
+	"emailTaken" | "notFound" | "forbidden" | "invalidInput" | "unexpected";
 
 export type UserEmailTemplateOption = EmailTemplateOption;
 
@@ -224,7 +219,6 @@ export async function createUser(
 				first_name: user.first_name,
 				last_name: user.last_name,
 			});
-			revalidateAccount();
 			return actionOk(user);
 		},
 		{ route: "server_action:users.createUser" },
@@ -298,7 +292,6 @@ export async function updateUser(
 					first_name: user.first_name,
 					last_name: user.last_name,
 				});
-				revalidateAccount();
 				return actionOk(user);
 			}
 
@@ -374,7 +367,6 @@ export async function updateUser(
 				lastName: user.last_name,
 				metaInfo: user.meta_info,
 			});
-			revalidateAccount();
 			return actionOk(user);
 		},
 		{ route: "server_action:users.updateUser" },
@@ -428,7 +420,6 @@ export async function deleteUser(
 					lastName: existingUser.last_name,
 				});
 			}
-			revalidateAccount();
 			return actionOk({ id });
 		},
 		{ route: "server_action:users.deleteUser" },
@@ -555,7 +546,6 @@ export async function sendRoleDecisionEmailManual(input: {
 					const updatedUser = await userRepo.update(user.id, {
 						status: "active",
 					});
-					revalidateAccount();
 					return actionOk(updatedUser);
 				} catch (error) {
 					logger.error("user.role_decision.status_update_failed", error, {
@@ -570,7 +560,6 @@ export async function sendRoleDecisionEmailManual(input: {
 				}
 			}
 
-			revalidateAccount();
 			return actionOk(user);
 		},
 		{ route: "server_action:users.sendRoleDecisionEmailManual" },

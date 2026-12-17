@@ -70,7 +70,8 @@ describe("createInstitution integration", () => {
 				},
 			}),
 		);
-		expect(revalidateAccountMock).toHaveBeenCalled();
+		// Refresh is done client-side after navigating; server revalidation races it (Next 16.4+)
+		expect(revalidateAccountMock).not.toHaveBeenCalled();
 	});
 
 	it("maps a complete institution payload with all form fields", async () => {

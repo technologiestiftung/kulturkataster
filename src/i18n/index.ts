@@ -107,6 +107,8 @@ async function initTranslations(
 		fallbackNS: TRANSLATION_NAMESPACE,
 		ns: [TRANSLATION_NAMESPACE],
 		preload: options?.resources ? [] : [locale],
+		// i18next 27 treats "" as missing; our translations use "" on purpose
+		returnEmptyString: true,
 	});
 
 	return {

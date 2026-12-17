@@ -23,7 +23,6 @@ type CategorySubmissionReviewModalProps = {
 	submission: Submission;
 	returnTo?: string;
 	routePath?: string;
-	shouldRefresh?: boolean;
 };
 
 const asRecord = (value: unknown): Record<string, unknown> =>
@@ -46,7 +45,6 @@ export function CategorySubmissionReviewModal({
 	submission,
 	returnTo,
 	routePath,
-	shouldRefresh = false,
 }: CategorySubmissionReviewModalProps) {
 	const { t } = useTranslation();
 	const router = useRouter();
@@ -129,10 +127,9 @@ export function CategorySubmissionReviewModal({
 								defaultValue: "Der Kategorie-Vorschlag wurde abgelehnt.",
 							}),
 				);
-				if (shouldRefresh) {
-					queueMicrotask(() => router.refresh());
-				}
 				router.replace(toLocalePath(returnTo ?? "/account/institutions"));
+				// Refresh after navigating: a server-side revalidatePath would race the close (Next 16.4+)
+				router.refresh();
 			} catch (error) {
 				setReviewError(
 					error instanceof Error
@@ -151,7 +148,6 @@ export function CategorySubmissionReviewModal({
 			removeSubmission,
 			returnTo,
 			router,
-			shouldRefresh,
 			submission.id,
 			submitting,
 			t,
@@ -181,9 +177,7 @@ export function CategorySubmissionReviewModal({
 					defaultValue: "Die Prüfnotizen wurden gespeichert.",
 				}),
 			);
-			if (shouldRefresh) {
-				queueMicrotask(() => router.refresh());
-			}
+			router.refresh();
 		} catch (error) {
 			setReviewError(
 				error instanceof Error
@@ -200,7 +194,6 @@ export function CategorySubmissionReviewModal({
 		canManageCategorySubmission,
 		internalNotes,
 		router,
-		shouldRefresh,
 		submission.id,
 		submitting,
 		t,

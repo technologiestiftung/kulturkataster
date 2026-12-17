@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { CategoriesTable } from "@/components/Categories/CategoriesTable";
@@ -109,7 +110,7 @@ describe("CategoriesTable", () => {
 					status?: string;
 					parentDisplay: string;
 				}>;
-			}) => unknown;
+			}) => ReactNode;
 		};
 
 		const columnHeadersById = Object.fromEntries(

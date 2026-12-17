@@ -11,12 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export type SectionCardVariant =
-	| "default"
-	| "secondary"
-	| "tertiary"
-	| "muted"
-	| "none"
-	| "hero";
+	"default" | "secondary" | "tertiary" | "muted" | "none" | "hero";
 
 type SectionWrapperProps = {
 	wrapperId?: string;

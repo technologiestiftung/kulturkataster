@@ -7,9 +7,8 @@ vi.mock("@/components/Institution/InstitutionClaimSelectModal", () => ({
 
 describe("account claim page integration", () => {
 	it("renders InstitutionClaimSelectModal with claim route path", async () => {
-		const pageModule = await import(
-			"@/app/[locale]/account/(dashboard)/submissions/claim/page"
-		);
+		const pageModule =
+			await import("@/app/[locale]/account/(dashboard)/submissions/claim/page");
 		const element = pageModule.default();
 
 		expect(element).toMatchObject({

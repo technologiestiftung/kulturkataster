@@ -40,7 +40,6 @@ type InstitutionDraftReviewModalProps = {
 	returnTo?: string;
 	editBasePath?: string;
 	routePath?: string;
-	shouldRefresh?: boolean;
 };
 
 export function InstitutionDraftReviewModal({
@@ -50,7 +49,6 @@ export function InstitutionDraftReviewModal({
 	returnTo,
 	editBasePath = "/account/submissions",
 	routePath,
-	shouldRefresh = false,
 }: InstitutionDraftReviewModalProps) {
 	const { t } = useTranslation();
 	const { t: tEnum } = useTranslation();
@@ -254,9 +252,7 @@ export function InstitutionDraftReviewModal({
 					? t("content.institutionFormModal.review.success.approve.description")
 					: t("content.institutionFormModal.review.success.reject.description"),
 			);
-			if (shouldRefresh) {
-				queueMicrotask(() => router.refresh());
-			}
+			router.refresh();
 		},
 		[
 			closeModal,
@@ -268,7 +264,6 @@ export function InstitutionDraftReviewModal({
 			rejectionEmailTemplate,
 			resolvedSubmissionWithFallback,
 			router,
-			shouldRefresh,
 			t,
 		],
 	);
@@ -287,7 +282,8 @@ export function InstitutionDraftReviewModal({
 			t("content.institutionFormModal.review.success.saveNotes.title"),
 			t("content.institutionFormModal.review.success.saveNotes.description"),
 		);
-	}, [error, handleSaveNote, resolvedSubmissionWithFallback, t]);
+		router.refresh();
+	}, [error, handleSaveNote, resolvedSubmissionWithFallback, router, t]);
 
 	const userOptions = useMemo(
 		() =>

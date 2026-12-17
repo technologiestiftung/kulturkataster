@@ -58,7 +58,9 @@ const resource = resourceFromAttributes({
 
 const loggerProvider = new LoggerProvider({
 	resource,
-	processors: [new BatchLogRecordProcessor(new OTLPLogExporter({}))],
+	processors: [
+		new BatchLogRecordProcessor({ exporter: new OTLPLogExporter({}) }),
+	],
 });
 
 const otelLogger = loggerProvider.getLogger("app.logger", packageInfo.version);

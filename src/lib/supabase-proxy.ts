@@ -29,7 +29,7 @@ export async function updateSession(
 				getAll() {
 					return request.cookies.getAll();
 				},
-				setAll(cookiesToSet: any) {
+				setAll(cookiesToSet: any, headers: Record<string, string>) {
 					cookiesToSet.forEach(
 						({ name, value }: { name: string; value: string }) =>
 							request.cookies.set(name, value),
@@ -50,6 +50,10 @@ export async function updateSession(
 							options?: any;
 						}) => supabaseResponse.cookies.set(name, value, options),
 					);
+					// no-store headers so a CDN never caches a response that sets auth cookies
+					for (const [key, value] of Object.entries(headers ?? {})) {
+						supabaseResponse.headers.set(key, value);
+					}
 				},
 			},
 		},

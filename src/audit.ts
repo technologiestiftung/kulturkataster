@@ -104,8 +104,7 @@ export function createAuditMiddleware(client: AuditClient) {
 		const config = MODEL_AUDIT_CONFIG[model];
 		if (!config) return null;
 		const delegate = (client as Record<string, unknown>)[config.delegate] as
-			| GenericDelegate
-			| undefined;
+			GenericDelegate | undefined;
 		return delegate ?? null;
 	};
 

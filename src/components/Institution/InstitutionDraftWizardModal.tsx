@@ -1740,8 +1740,7 @@ function InstitutionDraftWizardContent({
 
 	const originalInstitution = useMemo(() => {
 		const original = draft.originalInstitution as
-			| Record<string, unknown>
-			| undefined;
+			Record<string, unknown> | undefined;
 		return original && typeof original === "object" ? original : undefined;
 	}, [draft]);
 

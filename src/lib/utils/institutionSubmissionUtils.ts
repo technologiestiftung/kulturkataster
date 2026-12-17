@@ -21,8 +21,7 @@ import {
 } from "@/lib/utils/institutionRelationFields";
 
 type SubmissionLike =
-	| Submission
-	| { data?: Record<string, unknown> | undefined };
+	Submission | { data?: Record<string, unknown> | undefined };
 
 export const institutionSubmissionToDraft = (
 	submission: SubmissionLike,

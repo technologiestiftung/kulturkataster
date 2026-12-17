@@ -13,7 +13,6 @@ export default async function EditUserPage({ params }: PageProps) {
 		<UserFormModal
 			mode="edit"
 			userId={id}
-			shouldRefresh={false}
 			routePath={`/account/users/${id}/edit`}
 			returnTo="/account/users"
 		/>

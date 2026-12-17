@@ -26,7 +26,7 @@ type MockAudit = {
 		email: string;
 		account_type?: string | null;
 	} | null;
-	old_data?: Record<string, unknown> | null;
+	old_data?: unknown;
 	new_data?: Record<string, unknown> | null;
 	meta_info?: Record<string, unknown> | null;
 };
@@ -98,11 +98,7 @@ const triggerIntersectionObservers = (isIntersecting = true) => {
 	});
 };
 
-(
-	globalThis as typeof globalThis & {
-		IntersectionObserver: typeof MockIntersectionObserver;
-	}
-).IntersectionObserver = MockIntersectionObserver;
+vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
 
 vi.mock("@/server/actions/entityAudits", () => ({
 	getEntityAuditsPage: vi.fn(),
@@ -838,8 +834,7 @@ describe("ActivityList filters", () => {
 		);
 
 		let resolveFetch:
-			| ((value: { audits: never[]; hasMore: boolean }) => void)
-			| undefined;
+			((value: { audits: never[]; hasMore: boolean }) => void) | undefined;
 		vi.mocked(getEntityAuditsPage).mockReturnValueOnce(
 			new Promise((resolve) => {
 				resolveFetch = resolve;

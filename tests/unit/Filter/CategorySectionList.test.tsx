@@ -3,6 +3,7 @@ import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { CategorySectionList } from "@/components/Filter/CategorySection/CategorySectionList";
 import type { Category, FilterState } from "@/types";
+import { makeChildCategory } from "../../helpers/categoryFixtures";
 
 vi.mock("react-i18next", () => ({
 	useTranslation: (_ns?: string | string[]) => ({
@@ -43,8 +44,8 @@ const parentCategory: Category = {
 	id: 2,
 	key: "parent_category",
 	child_categories: [
-		{ id: 21, key: "child_category_a" },
-		{ id: 22, key: "child_category_b" },
+		makeChildCategory({ id: 21, key: "child_category_a" }),
+		makeChildCategory({ id: 22, key: "child_category_b" }),
 	],
 };
 
@@ -55,9 +56,7 @@ function CategorySectionListHarness({
 }: {
 	categoryGroups?: Category[];
 	parentCategorySelectionBehavior?:
-		| "select-all-children"
-		| "parent-only"
-		| "last-child-only";
+		"select-all-children" | "parent-only" | "last-child-only";
 	categorySectionMode?: "filter" | "selection";
 }) {
 	const [filters, setFilters] = useState<FilterState>({

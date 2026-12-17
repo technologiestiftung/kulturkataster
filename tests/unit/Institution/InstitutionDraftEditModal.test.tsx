@@ -33,8 +33,7 @@ vi.mock("@/components/Institution/InstitutionFormModal", () => ({
 					type="button"
 					onClick={() => {
 						const onSubmit = props.onSubmit as
-							| ((args: { data: Record<string, unknown> }) => void)
-							| undefined;
+							((args: { data: Record<string, unknown> }) => void) | undefined;
 						onSubmit?.({
 							data: mockSubmitData,
 						});

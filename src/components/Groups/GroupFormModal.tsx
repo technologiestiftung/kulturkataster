@@ -31,7 +31,6 @@ import { triggerAccountRefresh } from "@/components/Account/AccountAutoRefresh";
 type GroupFormModalProps = {
 	mode: "create" | "edit";
 	groupId?: string;
-	shouldRefresh?: boolean;
 	routePath?: string;
 	returnTo?: string;
 };
@@ -147,7 +146,6 @@ const useGroupSubmit = (
 	numericGroupId: number | undefined,
 	onClose: () => void,
 	onSuccess: (mode: GroupFormModalProps["mode"]) => void,
-	shouldRefresh: boolean,
 	onError: (message: string) => void,
 ) => {
 	const router = useRouter();
@@ -196,10 +194,9 @@ const useGroupSubmit = (
 
 			onSuccess(mode);
 			onClose();
+			// Refresh after navigating: a server-side revalidatePath would race the close (Next 16.4+)
+			router.refresh();
 			triggerAccountRefresh(["groups", "entityAudits"]);
-			if (shouldRefresh) {
-				router.refresh();
-			}
 		} catch (error) {
 			const message =
 				error instanceof Error
@@ -347,10 +344,10 @@ const buildGroupFormConfig = ({
 export function GroupFormModal({
 	mode,
 	groupId,
-	shouldRefresh = false,
 	routePath,
 	returnTo,
 }: GroupFormModalProps) {
+	const router = useRouter();
 	const { t } = useTranslation();
 	const { t: tEnum, i18n } = useTranslation();
 	const groups = useAccountStore((state) => state.groups);
@@ -433,7 +430,6 @@ export function GroupFormModal({
 		numericGroupId,
 		handleClose,
 		handleSuccess,
-		shouldRefresh,
 		(errorCode) => setSubmitError(translateGroupFormError(t, errorCode)),
 	);
 	const { institutionOptions, filteredInstitutionOptions, filterPanel } =
@@ -535,6 +531,7 @@ export function GroupFormModal({
 									return;
 								}
 								handleClose();
+								router.refresh();
 								triggerAccountRefresh(["groups", "entityAudits"]);
 								try {
 									queueMicrotask(() => {

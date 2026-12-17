@@ -128,9 +128,11 @@ describe("downloadInstitutionQuestionnaireAnswers free-text options", () => {
 		expect(csv).toContain('"Eigene Webseite; Sonstiges: Podcast"');
 		expect(csv).toContain('"Sonstiges: Zählung; Umfragen"');
 		expect(csv).not.toContain("::");
+		expect(csv.split("\r\n")[1]).toContain('"Beantwortet am","id"');
+		expect(csv.split("\r\n")[2]).toContain('"08.10.2026","1"');
 	});
 
-	it("marks places that only exist as a pending submission in the status column", async () => {
+	it("marks pending submissions in the status column and lists each place.s id", async () => {
 		downloadAllQuestionnaireAnswersMock.mockResolvedValue({
 			ok: true,
 			data: {
@@ -147,7 +149,7 @@ describe("downloadInstitutionQuestionnaireAnswers free-text options", () => {
 						answers: { 10: "800" },
 					},
 					{
-						id: 2,
+						id: 7,
 						name: "Zebra Kulturhaus",
 						isPendingSubmission: false,
 						answeredAt: new Date("2026-10-08T00:00:00Z"),
@@ -164,12 +166,12 @@ describe("downloadInstitutionQuestionnaireAnswers free-text options", () => {
 
 		expect(result).toEqual({ ok: true });
 		const lines = ((await blobArg?.text()) ?? "").split("\r\n");
-		expect(lines[1]).toBe('"","Beantwortet am","Status","Miete"');
+		expect(lines[1]).toBe('"","Beantwortet am","Status","id","Miete"');
 		expect(lines[2]).toBe(
-			'"Archiv der Jugendkulturen","08.10.2026","Einreichung","800"',
+			'"Archiv der Jugendkulturen","08.10.2026","Einreichung","2","800"',
 		);
 		expect(lines[3]).toBe(
-			'"Zebra Kulturhaus","08.10.2026","Bestehender Ort","1200"',
+			'"Zebra Kulturhaus","08.10.2026","Bestehender Ort","7","1200"',
 		);
 	});
 });

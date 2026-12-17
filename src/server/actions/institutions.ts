@@ -25,7 +25,6 @@ import { buildInstitutionCreateData } from "@/server/logic/institutionCreateData
 import { buildInstitutionUpdateData } from "@/server/logic/institutionUpdateData";
 import { withNewTagsResolved } from "@/server/logic/institutionTags";
 import { buildInstitutionPermissionFields } from "@/lib/utils/institutionPermissionUtils";
-import { revalidateAccount } from "../utils/actionsUtils";
 import {
 	validateInstitutionCreateInput,
 	validateInstitutionUpdateInput,
@@ -38,10 +37,7 @@ import {
 import { logger } from "@/server/logging/logger";
 
 export type InstitutionActionErrorCode =
-	| "notFound"
-	| "forbidden"
-	| "invalidInput"
-	| "unexpected";
+	"notFound" | "forbidden" | "invalidInput" | "unexpected";
 
 const classifyInstitutionActionError = (
 	error: unknown,
@@ -141,7 +137,6 @@ export async function createInstitution(
 				});
 				return actionError(classifyInstitutionActionError(error));
 			}
-			revalidateAccount();
 			return actionOk(institution);
 		},
 		{ route: "server_action:institutions.createInstitution" },
@@ -197,7 +192,6 @@ export async function updateInstitution(
 					});
 					return actionError(classifyInstitutionActionError(error));
 				}
-				revalidateAccount();
 				return actionOk(institution);
 			}
 
@@ -227,7 +221,6 @@ export async function updateInstitution(
 				});
 				return actionError(classifyInstitutionActionError(error));
 			}
-			revalidateAccount();
 			return actionOk(institution);
 		},
 		{ route: "server_action:institutions.updateInstitution" },
@@ -265,7 +258,6 @@ export async function deleteInstitution(
 					});
 					return actionError(classifyInstitutionActionError(error));
 				}
-				revalidateAccount();
 				return actionOk({ id: validatedId });
 			}
 			const accessWhere = buildInstitutionScopedWhere(scope, currentUserId, {
@@ -290,7 +282,6 @@ export async function deleteInstitution(
 				});
 				return actionError(classifyInstitutionActionError(error));
 			}
-			revalidateAccount();
 			return actionOk({ id: validatedId });
 		},
 		{ route: "server_action:institutions.deleteInstitution" },

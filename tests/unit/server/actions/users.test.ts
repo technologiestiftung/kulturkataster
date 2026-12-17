@@ -154,7 +154,8 @@ describe("server actions: users", () => {
 			ok: true,
 			data: expect.objectContaining({ status: "active" }),
 		});
-		expect(revalidateAccount).toHaveBeenCalledTimes(1);
+		// Refresh is done client-side after navigating; server revalidation races it (Next 16.4+)
+		expect(revalidateAccount).not.toHaveBeenCalled();
 	});
 
 	it("does not change the user status for rejected decision emails", async () => {
@@ -185,7 +186,7 @@ describe("server actions: users", () => {
 			ok: true,
 			data: expect.objectContaining({ status: "approval_pending" }),
 		});
-		expect(revalidateAccount).toHaveBeenCalledTimes(1);
+		expect(revalidateAccount).not.toHaveBeenCalled();
 	});
 });
 
